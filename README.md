@@ -111,14 +111,6 @@ graph TD
 
 ---
 
-## 📸 8. Screenshots
-*(Add high-res screenshots of your dashboard here before submission)*
-- `[Screenshot 1: The Main Tactical Map with Unusable Route highlighted]`
-- `[Screenshot 2: The Swarm Agent Control Panel]`
-- `[Screenshot 3: The QUBO Convergence Matrix]`
-
----
-
 ## 🚀 9. Installation & Local Setup
 
 ### Prerequisites
