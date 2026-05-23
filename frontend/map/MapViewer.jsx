@@ -423,6 +423,70 @@ export default function MapViewer({ citizens, shuttles, waterLevel, selectedRout
           ● Cyan Polyline: Ambulance Route
         </div>
       </div>
+
+      {/* Hospital Status Cards Floating HUD */}
+      <div style={{
+        position: 'absolute',
+        top: '15px',
+        right: '15px',
+        backgroundColor: 'rgba(10, 15, 29, 0.85)',
+        border: '1px solid rgba(255, 255, 255, 0.1)',
+        borderRadius: '8px',
+        padding: '12px',
+        zIndex: 5,
+        fontFamily: 'monospace',
+        fontSize: '0.8rem',
+        width: '210px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px'
+      }}>
+        <div style={{ fontWeight: 'bold', color: 'var(--danger)', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '4px' }}>
+          🏥 HOSPITAL TRIAGE STATUS
+        </div>
+        
+        {/* St. John's Hospital */}
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
+            <span>St. John's Hospital</span>
+            <span style={{ color: 'var(--danger)' }}>CRITICAL</span>
+          </div>
+          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+            BEDS: {Math.min(50, 32 + (interventionActive ? Math.floor(citizens.filter(c => c.status === 'rescued').length * 0.6) : 0))}/50
+          </div>
+          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+            TRAUMA UNITS: 4 Active
+          </div>
+        </div>
+
+        {/* Apollo Hospital */}
+        <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.05)', paddingTop: '6px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
+            <span>Apollo Jayanagar</span>
+            <span style={{ color: 'var(--warning)' }}>STANDBY</span>
+          </div>
+          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+            BEDS: 15/30
+          </div>
+          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+            TRAUMA UNITS: 2 Active
+          </div>
+        </div>
+
+        {/* Narayana Clinic */}
+        <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.05)', paddingTop: '6px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
+            <span>Narayana HSR</span>
+            <span style={{ color: 'var(--success)' }}>NOMINAL</span>
+          </div>
+          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+            BEDS: 8/12
+          </div>
+          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+            TRAUMA UNITS: 1 Active
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
