@@ -52,7 +52,7 @@ export default function ConsoleLog({ actionLogs }) {
           </div>
         ) : (
           actionLogs.map((log) => (
-            <div key={log.id} style={{ display: 'flex', gap: '10px', lineBreak: 'anywhere' }}>
+            <div key={log.id} className="log-entry" style={{ display: 'flex', gap: '10px', lineBreak: 'anywhere' }}>
               <span style={{ color: 'var(--text-muted)' }}>[{log.timestamp}]</span>
               <span style={{ fontWeight: 'bold', ...getLogStyle(log.type) }}>
                 {log.source.toUpperCase()} //

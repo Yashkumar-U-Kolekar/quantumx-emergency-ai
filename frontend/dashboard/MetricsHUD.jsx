@@ -42,7 +42,9 @@ export default function MetricsHUD({
             height: '8px',
             borderRadius: '50%',
             backgroundColor: isConnected ? 'var(--success)' : 'var(--danger)',
-            display: 'inline-block'
+            display: 'inline-block',
+            boxShadow: isConnected ? '0 0 8px var(--success)' : 'none',
+            animation: isConnected ? 'blink 2s infinite' : 'none'
           }} />
           {isConnected ? 'LIVE ENGINE WEB-PORT' : 'DISCONNECTED FROM HOST'}
         </div>
@@ -71,21 +73,24 @@ export default function MetricsHUD({
 
         {/* Evacuation Meter */}
         <div className="glass" style={{ padding: '8px 16px', minWidth: '160px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>EVACUATION INDEX</span>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>CROWD ESCAPE INDEX</span>
           <span style={{ fontSize: '1.2rem', fontWeight: 'bold', fontFamily: 'var(--font-family-mono)', color: 'var(--success)' }}>
             {metrics.rescued_citizens} / 30
           </span>
         </div>
 
         {/* Danger Level */}
-        <div className="glass" style={{ padding: '8px 16px', minWidth: '140px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>CRISIS LEVEL</span>
-          <span style={{ 
-            fontSize: '1.1rem', 
-            fontWeight: 'bold', 
-            fontFamily: 'var(--font-family-mono)', 
-            color: getSeverityColor(metrics.flood_severity) 
-          }}>
+        <div className="glass" style={{ padding: '8px 16px', minWidth: '140px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'monospace', marginBottom: '2px' }}>CRISIS LEVEL</span>
+          <span 
+            className={metrics.flood_severity === 'CRITICAL' ? 'status-badge critical' : metrics.flood_severity === 'WARNING' ? 'status-badge warning' : 'status-badge stable'}
+            style={{ 
+              fontSize: '0.85rem', 
+              fontWeight: 'bold', 
+              fontFamily: 'var(--font-family-mono)',
+              padding: '2px 8px'
+            }}
+          >
             {metrics.flood_severity}
           </span>
         </div>
