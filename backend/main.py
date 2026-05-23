@@ -4,7 +4,7 @@ import logging
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
-from websocket.manager import manager
+from sockets.manager import manager
 from scenarios.engine import ScenarioEngine
 from orchestrator.manager import OrchestrationManager
 
