@@ -6,6 +6,8 @@ export function useWebSocket(url = 'ws://localhost:8000/ws') {
   const [waterLevel, setWaterLevel] = useState(0.0);
   const [selectedRoute, setSelectedRoute] = useState(null);
   const [selectedRouteIndex, setSelectedRouteIndex] = useState(null);
+  const [selectedRouteStatus, setSelectedRouteStatus] = useState("EVALUATING");
+  const [selectedRouteReason, setSelectedRouteReason] = useState("");
   const [interventionActive, setInterventionActive] = useState(false);
   
   const [metrics, setMetrics] = useState({
@@ -19,7 +21,7 @@ export function useWebSocket(url = 'ws://localhost:8000/ws') {
   const [shuttles, setShuttles] = useState([]);
   
   const [agents, setAgents] = useState({
-    'Detection Agent': { status: 'idle', role: 'Flood & Environment Perception', response: '' },
+    'Detection Agent': { status: 'idle', role: 'Crisis & Disruption Perception', response: '' },
     'Optimization Agent': { status: 'idle', role: 'Quantum-Inspired Route Solver', response: '' },
     'Hospital Agent': { status: 'idle', role: 'Emergency Medical Services Dispatch', response: '' },
     'Communication Agent': { status: 'idle', role: 'Public Relations & Warning Systems', response: '' }
@@ -54,10 +56,15 @@ export function useWebSocket(url = 'ws://localhost:8000/ws') {
           setCitizens(message.citizens);
           setShuttles(message.shuttles);
           setInterventionActive(message.intervention_active);
-          if (message.selected_route) {
-            setSelectedRoute(message.selected_route);
+          if (message.selectedRoute) {
+            setSelectedRoute(message.selectedRoute);
+            // Map string name to tactical route index dynamically
+            if (message.selectedRoute.includes("Route A")) setSelectedRouteIndex(0);
+            else if (message.selectedRoute.includes("Route B")) setSelectedRouteIndex(1);
+            else if (message.selectedRoute.includes("Route C")) setSelectedRouteIndex(2);
           }
-          
+          if (message.selectedRouteStatus) setSelectedRouteStatus(message.selectedRouteStatus);
+          if (message.selectedRouteReason) setSelectedRouteReason(message.selectedRouteReason);
           // Merge incoming agent statuses while preserving responses unless reset
           setAgents(prev => {
             const next = { ...prev };
@@ -127,9 +134,11 @@ export function useWebSocket(url = 'ws://localhost:8000/ws') {
       setActionLogs([]);
       setSelectedRoute(null);
       setSelectedRouteIndex(null);
+      setSelectedRouteStatus("EVALUATING");
+      setSelectedRouteReason("");
       setQuantumChartData({ qubo: [], energy_history: [] });
       setAgents({
-        'Detection Agent': { status: 'idle', role: 'Flood & Environment Perception', response: '' },
+        'Detection Agent': { status: 'idle', role: 'Crisis & Disruption Perception', response: '' },
         'Optimization Agent': { status: 'idle', role: 'Quantum-Inspired Route Solver', response: '' },
         'Hospital Agent': { status: 'idle', role: 'Emergency Medical Services Dispatch', response: '' },
         'Communication Agent': { status: 'idle', role: 'Public Relations & Warning Systems', response: '' }
@@ -152,6 +161,8 @@ export function useWebSocket(url = 'ws://localhost:8000/ws') {
       setWaterLevel(0.0);
       setSelectedRoute(null);
       setSelectedRouteIndex(null);
+      setSelectedRouteStatus("EVALUATING");
+      setSelectedRouteReason("");
       setInterventionActive(false);
       setMetrics({
         active_evacuees: 30,
@@ -162,7 +173,7 @@ export function useWebSocket(url = 'ws://localhost:8000/ws') {
       setCitizens([]);
       setShuttles([]);
       setAgents({
-        'Detection Agent': { status: 'idle', role: 'Flood & Environment Perception', response: '' },
+        'Detection Agent': { status: 'idle', role: 'Crisis & Disruption Perception', response: '' },
         'Optimization Agent': { status: 'idle', role: 'Quantum-Inspired Route Solver', response: '' },
         'Hospital Agent': { status: 'idle', role: 'Emergency Medical Services Dispatch', response: '' },
         'Communication Agent': { status: 'idle', role: 'Public Relations & Warning Systems', response: '' }
@@ -187,6 +198,8 @@ export function useWebSocket(url = 'ws://localhost:8000/ws') {
     waterLevel,
     selectedRoute,
     selectedRouteIndex,
+    selectedRouteStatus,
+    selectedRouteReason,
     interventionActive,
     metrics,
     citizens,

@@ -73,7 +73,7 @@ export default function MetricsHUD({
 
         {/* Evacuation Meter */}
         <div className="glass" style={{ padding: '8px 16px', minWidth: '160px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>CROWD ESCAPE INDEX</span>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>CIVILIAN EVACUATION</span>
           <span style={{ fontSize: '1.2rem', fontWeight: 'bold', fontFamily: 'var(--font-family-mono)', color: 'var(--success)' }}>
             {metrics.rescued_citizens} / 30
           </span>
@@ -97,7 +97,7 @@ export default function MetricsHUD({
 
         {/* Crowd Density */}
         <div className="glass" style={{ padding: '8px 16px', minWidth: '130px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>CROWD DENSITY</span>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>STRANDED CIVILIANS</span>
           <span style={{ fontSize: '1.2rem', fontWeight: 'bold', fontFamily: 'var(--font-family-mono)' }}>
             {(metrics.density * 100).toFixed(0)}%
           </span>

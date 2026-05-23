@@ -101,9 +101,14 @@ export default function AgentPanel({ agents }) {
                   padding: '10px',
                   fontSize: '0.8rem',
                   fontFamily: 'var(--font-family-mono)',
-                  color: 'var(--text-muted)'
-                }} className="cursor-blink">
-                  Invoking LLM prompt loop
+                  color: 'var(--primary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px'
+                }}>
+                  <span style={{ animation: 'blink 1.5s infinite', fontWeight: 'bold' }}>&gt;</span>
+                  <span className="typing-effect" style={{ letterSpacing: '1px' }}>PROCESSING NEURAL MATRIX...</span>
+                  <span className="cursor-blink" style={{ width: '6px', height: '12px', backgroundColor: 'var(--primary)', display: 'inline-block' }}></span>
                 </div>
               )}
             </div>

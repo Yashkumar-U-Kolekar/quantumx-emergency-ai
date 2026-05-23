@@ -6,13 +6,20 @@ class CommunicationAgent(BaseAgent):
 
     async def run(self, context: dict) -> dict:
         selected_route = context.get("selected_route", "Route B: HSR Sector 4 Bypass")
+        routes_state = context.get("routes_state", {})
+        
+        # Build state summary for prompt
+        closed_routes = [name for name, state in routes_state.items() if state.get("status") in ["FLOODED", "BLOCKED"]]
+        
+        incident_type = context.get("incident_type", "Urban Emergency")
         
         # Call Gemini to write public broadcast warnings in English and Kannada
         prompt = (
             f"Draft two brief emergency warning alert messages (one in English and one in Kannada, keep them separate and short) "
-            f"for citizens stuck in flood water logging near Central Silk Board. "
-            f"Inform them that the Silk Board underpass is closed, they should follow the designated bypass corridor: {selected_route}, "
-            f"and emergency shuttle buses are operating from the HSR Bus Depot."
+            f"for stranded civilians trapped by an ongoing emergency: {incident_type} due to severe urban mobility disruption. "
+            f"You MUST use this exact operational phrase in the English alert: 'Main underpass access restricted. Emergency diversion corridor activated.' "
+            f"Inform them that the designated emergency extraction corridor is: {selected_route}. "
+            f"Emergency medical shuttle buses are operating from the safe zones."
         )
         system_instruction = "You are the Communication Agent, an AI public safety broadcaster drafting bilingual emergency warning alerts in English and Kannada."
         

@@ -40,12 +40,25 @@ async def run_simulation(websocket: WebSocket):
     tick_delay = 1.0  # 1 second real-time per simulation tick (can be adjusted)
     
     context = {
+        "incident_type": "Urban Flash Flood & Civilian Entrapment",
+        "impact_severity": "CRITICAL",
+        "affected_zones": ["BTM Layout", "Silk Board Junction", "HSR Sector 4"],
         "water_level": 0.0,
         "severity": 0.0,
         "traffic_density_A": 0.5,
         "traffic_density_B": 0.3,
         "traffic_density_C": 0.6,
-        "selected_route": None
+        "routes_state": {
+            "Route A: Corridor Alpha (Main Underpass)": {"status": "OPEN", "water_depth": 0.0, "congestion": 0.1},
+            "Route B: Elevated Diversion": {"status": "OPEN", "water_depth": 0.05, "congestion": 0.3},
+            "Route C: Emergency Bypass": {"status": "OPEN", "water_depth": 0.20, "congestion": 0.6}
+        },
+        "selectedRoute": None,
+        "selectedRouteStatus": "EVALUATING",
+        "selectedRouteReason": "Pending initial optimization scan.",
+        "selected_route": None,
+        "hospital_dispatch_targets": ["St. John's Hospital"],
+        "evacuation_corridor_status": "PENDING"
     }
 
     logger.info("Simulation started.")
@@ -64,6 +77,11 @@ async def run_simulation(websocket: WebSocket):
             
             # Update running context with current water levels
             context["water_level"] = sim_state["water_level"]
+            context["routes_state"]["Route A: Corridor Alpha (Main Underpass)"]["water_depth"] = sim_state["water_level"]
+            
+            # Automatically mark Route A as FLOODED if depth > 0.8
+            if sim_state["water_level"] > 0.8:
+                context["routes_state"]["Route A: Corridor Alpha (Main Underpass)"]["status"] = "FLOODED"
 
             # Assemble current agent statuses
             agent_statuses = {
@@ -94,7 +112,10 @@ async def run_simulation(websocket: WebSocket):
                 "citizens": sim_state["citizens"],
                 "shuttles": sim_state["shuttles"],
                 "agents": agent_statuses,
-                "selected_route": orchestrator.selected_route,
+                "selected_route": context.get("selectedRoute"),
+                "selectedRouteStatus": context.get("selectedRouteStatus", "EVALUATING"),
+                "selectedRouteReason": context.get("selectedRouteReason", ""),
+                "routes_state": context.get("routes_state", {}),
                 "intervention_active": orchestrator.intervention_activated
             }
             
