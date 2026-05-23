@@ -67,7 +67,7 @@ async def run_simulation(websocket: WebSocket):
 
             # Assemble current agent statuses
             agent_statuses = {
-                "Perception Agent": {
+                "Detection Agent": {
                     "status": orchestrator.detection_agent.status,
                     "role": orchestrator.detection_agent.role
                 },

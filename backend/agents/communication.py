@@ -7,23 +7,31 @@ class CommunicationAgent(BaseAgent):
     async def run(self, context: dict) -> dict:
         selected_route = context.get("selected_route", "Route B: HSR Sector 4 Bypass")
         
-        # Public alerts in English & Kannada
-        alert_en = (
-            f"ALERT: Severe waterlogging at Central Silk Board Underpass. "
-            f"Road is CLOSED. Use optimized evacuation route: {selected_route}. "
-            "Emergency shuttle buses are operating from HSR Bus Depot."
+        # Call Gemini to write public broadcast warnings in English and Kannada
+        prompt = (
+            f"Draft two brief emergency warning alert messages (one in English and one in Kannada, keep them separate and short) "
+            f"for citizens stuck in flood water logging near Central Silk Board. "
+            f"Inform them that the Silk Board underpass is closed, they should follow the designated bypass corridor: {selected_route}, "
+            f"and emergency shuttle buses are operating from the HSR Bus Depot."
         )
-        alert_kn = (
-            f"ಎಚ್ಚರಿಕೆ: ಸೆಂಟ್ರಲ್ ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಕೆಳಸೇತುವೆಯಲ್ಲಿ ತೀವ್ರ ಜಲಾವೃತವಾಗಿದೆ. "
-            f"ರಸ್ತೆಯನ್ನು ಮುಚ್ಚಲಾಗಿದೆ. ಪರ್ಯಾಯ ಮಾರ್ಗವನ್ನು ಬಳಸಿ: {selected_route}. "
-            "ಎಚ್‌ಎಸ್‌ಆರ್ ಬಸ್ ಡಿಪೋದಿಂದ ತುರ್ತು ಶಟಲ್ ಬಸ್‌ಗಳು ಚಲಿಸುತ್ತಿವೆ."
-        )
-
-        response_text = (
-            "Public alert templates compiled in Kannada and English. "
-            "Dynamic Message Signs (VMS) on Outer Ring Road, Hosur Road, and Sarjapur Road updated. "
-            "Broadcasting mass warning notifications to local cellular towers."
-        )
+        system_instruction = "You are the Communication Agent, an AI public safety broadcaster drafting bilingual emergency warning alerts in English and Kannada."
+        
+        gemini_response = self.call_gemini(prompt, system_instruction)
+        
+        if gemini_response:
+            response_text = gemini_response.strip()
+            alert_en = response_text
+            alert_kn = ""
+        else:
+            alert_en = (
+                f"ALERT: Severe waterlogging at Central Silk Board Underpass. Road is CLOSED. "
+                f"Use optimized evacuation route: {selected_route}. Shuttle buses at HSR Bus Depot."
+            )
+            alert_kn = (
+                f"ಎಚ್ಚರಿಕೆ: ಸೆಂಟ್ರಲ್ ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಕೆಳಸೇತುವೆಯಲ್ಲಿ ತೀವ್ರ ಜಲಾವೃತವಾಗಿದೆ. ರಸ್ತೆಯನ್ನು ಮುಚ್ಚಲಾಗಿದೆ. "
+                f"ಪರ್ಯಾಯ ಮಾರ್ಗ ಬಳಸಿ: {selected_route}."
+            )
+            response_text = f"ALERT (EN):\n{alert_en}\n\nಎಚ್ಚರಿಕೆ (KN):\n{alert_kn}"
 
         return {
             "status": "success",
@@ -37,6 +45,6 @@ class CommunicationAgent(BaseAgent):
 
     def get_fallback_response(self, context: dict) -> str:
         return (
-            "Public broadcast fallback: Evacuation advisory distributed. "
-            "VMS boards active with bypass instructions."
+            "Public broadcast fallback: Bilingual emergency evacuation alerts broadcasted. "
+            "Outer Ring Road digital VMS signages modified with bypass routing rules."
         )
