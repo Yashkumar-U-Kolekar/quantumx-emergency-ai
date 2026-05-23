@@ -34,25 +34,50 @@ class OrchestrationManager:
         """
         Invoked on every simulation tick. Inspects schedule and triggers agents.
         """
-        # Trigger T+5: Detection Agent
-        if tick == 5:
+        # Event 1: T+2 - Heavy Rain Detected
+        if tick == 2:
+            await broadcast_callback({
+                "type": "SYS_ALERT",
+                "title": "Severe Weather Warning",
+                "severity": "WARNING",
+                "description": "Meteorological radar detects heavy cloudburst over South Bengaluru. Precipitation >50mm/hr."
+            })
+
+        # Event 2: T+5 - Detection Agent & Flooding near Silk Board
+        elif tick == 5:
             await self._execute_agent(self.detection_agent, context, broadcast_callback)
             det_out = self.agent_outputs.get("Detection Agent", {})
             if det_out.get("is_critical"):
                 context["severity"] = det_out.get("severity", 0.6)
                 await broadcast_callback({
                     "type": "SYS_ALERT",
-                    "title": "Flood Alert Triggered",
-                    "severity": "WARNING",
-                    "description": "Silk Board Underpass flooded. Initiating optimization."
+                    "title": "CSB Underpass Flooded",
+                    "severity": "CRITICAL",
+                    "description": f"Water logging depth exceeded 1.0m (current: {context['water_level']:.2f}m). Main road blocked."
                 })
 
-        # Trigger T+15: Optimization Agent (if flooding was detected)
+        # Event 3: T+10 - Metro Disruption Occurs
+        elif tick == 10:
+            await broadcast_callback({
+                "type": "SYS_ALERT",
+                "title": "Metro Line Disrupted",
+                "severity": "CRITICAL",
+                "description": "CSB Station tracks flooded. Yellow Line traction power grid isolated. Subway transit suspended."
+            })
+
+        # Event 4: T+15 - Crowd Density Spike Predicted & Route Optimization
         elif tick == 15:
             # Inject sensor traffic metrics for QUBO formulation
             context["traffic_density_A"] = 0.95
             context["traffic_density_B"] = 0.25
             context["traffic_density_C"] = 0.85
+            
+            await broadcast_callback({
+                "type": "SYS_ALERT",
+                "title": "Traffic Gridlock Warning",
+                "severity": "WARNING",
+                "description": "BTM-Silk Board lanes fully congested. Critical crowd density spike predicted at underpass."
+            })
             
             await self._execute_agent(self.optimization_agent, context, broadcast_callback)
             opt_out = self.agent_outputs.get("Optimization Agent", {})
@@ -76,27 +101,36 @@ class OrchestrationManager:
                     "type": "SYS_ALERT",
                     "title": "Evacuation Route Converged",
                     "severity": "SUCCESS",
-                    "description": f"Optimal path: {self.selected_route}."
+                    "description": f"QUBO optimization complete. Optimal redirection bypass: {self.selected_route}."
                 })
 
-        # Trigger T+25: Hospital Dispatch Agent
+        # Event 5 & 6: T+25 - Ambulances Rerouted & Hospitals Alerted
         elif tick == 25:
             await self._execute_agent(self.hospital_agent, context, broadcast_callback)
             await broadcast_callback({
                 "type": "SYS_ALERT",
-                "title": "Medical Assets Dispatched",
-                "severity": "NORMAL",
-                "description": "Ambulances en route to triage points."
+                "title": "Ambulance Routes Diverted",
+                "severity": "SUCCESS",
+                "description": f"St. John's Hospital units dispatched. Traffic lights overridden to prioritize {self.selected_route}."
             })
 
-        # Trigger T+35: Communication Agent
+        # T+35: Communication Agent Warning Systems
         elif tick == 35:
             await self._execute_agent(self.communication_agent, context, broadcast_callback)
             await broadcast_callback({
                 "type": "SYS_ALERT",
-                "title": "Public Broadcast Dispatched",
+                "title": "Public Broadcast Active",
                 "severity": "NORMAL",
-                "description": "Bilingual SMS cell broadcasts issued."
+                "description": "Bilingual SMS cell broadcasts issued. ORR and Sarjapur VMS warning boards updated."
+            })
+
+        # Event 7: T+50 - Emergency Stabilized
+        elif tick == 50:
+            await broadcast_callback({
+                "type": "SYS_ALERT",
+                "title": "Crisis Stabilizing",
+                "severity": "SUCCESS",
+                "description": "Water levels receding under pump drainage. Citizen evacuation index reaches 100% safety."
             })
 
     async def _execute_agent(self, agent, context: dict, broadcast_callback: Callable[[dict], Awaitable[None]]):
