@@ -57,12 +57,12 @@ We modeled this as a **Quadratic Unconstrained Binary Optimization (QUBO)** prob
 
 ```mermaid
 graph TD
-    subgraph 🌍 Urban Telemetry
+    subgraph telemetry [🌍 Urban Telemetry]
         SENSORS[IoT Water/Hazard Sensors]
         TRAFFIC[Google Maps Traffic API]
     end
 
-    subgraph ⚡ Backend Orchestration Layer
+    subgraph backend [⚡ Backend Orchestration Layer]
         ENGINE[FastAPI Scenario Engine]
         STATE[(Centralized Shared State)]
         QUBO[QUBO Optimization Solver]
@@ -71,7 +71,7 @@ graph TD
         STATE <--> QUBO
     end
 
-    subgraph 🤖 AI Swarm Intelligence
+    subgraph ai [🤖 AI Swarm Intelligence]
         DET[Detection Agent]
         OPT[Optimization Agent]
         HOS[Hospital Agent]
@@ -83,7 +83,7 @@ graph TD
         STATE --> COM
     end
 
-    subgraph 💻 Tactical Mission Control
+    subgraph ui [💻 Tactical Mission Control]
         UI[React / Vite Dashboard]
         MAP[Google Maps Overlay]
         SOCKETS((WebSocket Stream))
@@ -178,13 +178,6 @@ This project directly addresses the core hackathon themes by merging frontier te
 *   **Native Quantum Execution:** Migrate the classical Simulated Annealing solver to run directly on D-Wave or AWS Braket QPUs.
 *   **Live API Hookups:** Replace simulated IoT state with live BBMP weather APIs and Google Maps Traffic endpoints.
 *   **Edge Compute:** Containerize the AI agents to run on secure government Edge servers.
-
----
-
-## 👥 13. Team
-*   **[Your Name / Team Member 1]** - Role (e.g., Quantum Algorithm Design, AI Orchestration)
-*   **[Team Member 2]** - Role (e.g., Full-Stack Development, Map UI)
-*   **[Team Member 3]** - Role (e.g., Product Design, Pitch Strategy)
 
 ---
 <div align="center">
