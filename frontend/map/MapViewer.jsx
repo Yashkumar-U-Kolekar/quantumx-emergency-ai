@@ -58,6 +58,14 @@ export default function MapViewer({ citizens, shuttles, waterLevel, selectedRout
       viewer.bottomContainer.style.display = 'none';
     }
 
+    // Disable orbiting/tilting/free-look to enforce a stable command-center overview (pan and zoom only)
+    viewer.scene.screenSpaceCameraController.enableRotate = false;
+    viewer.scene.screenSpaceCameraController.enableTilt = false;
+    viewer.scene.screenSpaceCameraController.enableLook = false;
+    
+    // Disable automatic tracking of entities on double click
+    viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
+
     // Set camera viewpoint centered over Bengaluru Central Silk Board (45 deg angle tilt)
     viewer.camera.setView({
       destination: Cesium.Cartesian3.fromDegrees(
